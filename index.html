@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Nithyasri, an aspiring software developer and Engineering student.">
+  <title>Nithyasri | Personal Portfolio</title>
+  <style>
+    :root {
+      --navy: #111827;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --line: #e5e7eb;
+      --paper: #ffffff;
+      --background: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    section {
+      scroll-margin-top: 68px;
+      padding: 72px 0;
+    }
+
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--navy);
+    }
+
+    h2 {
+      margin-bottom: 28px;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--navy);
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1px solid var(--navy);
+      border-radius: 6px;
+      background: var(--navy);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .button.secondary {
+      background: white;
+      color: var(--navy);
+    }
+
+    .profile-panel {
+      min-height: 280px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--blue-soft);
+    }
+
+    .profile-panel img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      display: block;
+      object-fit: cover;
+      object-position: center 32%;
+    }
+
+    .surface {
+      border-top: 1px solid var(--line);
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .about-copy {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .fact {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .fact strong,
+    .fact span {
+      display: block;
+    }
+
+    .fact strong {
+      color: var(--navy);
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .list,
+    .skills,
+    .projects-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .item,
+    .project,
+    .contact-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 24px;
+    }
+
+    .item small,
+    .project small {
+      color: var(--muted);
+    }
+
+    .skills {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .skill {
+      min-height: 90px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      text-align: center;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .project p {
+      color: var(--muted);
+    }
+
+    .project a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .contact-card p,
+    .contact-card a {
+      color: var(--muted);
+    }
+
+    .contact-card a {
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      font: inherit;
+      background: white;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--navy);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .nav-inner {
+        align-items: flex-start;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        max-width: 260px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+
+      .hero,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        gap: 36px;
+      }
+
+      .profile-panel,
+      .profile-panel img {
+        min-height: 220px;
+      }
+
+      .projects-grid,
+      .skills {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      .brand {
+        max-width: 100px;
+      }
+
+      .facts,
+      .list,
+      .projects-grid,
+      .skills {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        max-width: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Nithyasri</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <section id="home" class="hero">
+        <div>
+          <p class="eyebrow">Personal Portfolio</p>
+          <h1>Hi, I'm Nithyasri.</h1>
+          <p class="hero-copy">I am an Engineering student aspiring to become a software developer, focused on building responsive, accessible, and useful web experiences.</p>
+          <div class="actions">
+            <a class="button" href="#projects">View my projects</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/nithyasri-k-330719388" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div class="profile-panel">
+          <img src="nithyasri.jpg" alt="Portrait of Nithyasri">
+        </div>
+      </section>
+    </div>
+
+    <div class="surface">
+      <div class="container">
+        <section id="about">
+          <h2>About Me</h2>
+          <div class="about-grid">
+            <p class="about-copy">I am Nithyasri, a B.E Computer Science and Engineering student at Anna University BIT Campus, Trichy. I am passionate about software development and enjoy creating responsive websites while continuously improving my technical skills.</p>
+            <div class="facts">
+              <div class="fact"><strong>Location</strong><span>Villupuram</span></div>
+              <div class="fact"><strong>Focus</strong><span>Aspiring Software Developer</span></div>
+              <div class="fact"><strong>Email</strong><span>kknithyasri8127@gmail.com</span></div>
+              <div class="fact"><strong>Availability</strong><span>Internships and Projects</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="container">
+      <section id="education">
+        <h2>Education</h2>
+        <div class="list">
+          <article class="item">
+            <h3>B.E. Computer Science and Engineering</h3>
+            <small>Anna University BIT Campus, Trichy</small>
+            <p>Engineering studies focused on computer science concepts, programming, and software development.</p>
+          </article>
+          <article class="item">
+            <h3>Career Goal</h3>
+            <small>Aspiring Software Developer</small>
+            <p>Building strong skills in web development, programming, problem-solving, and modern software technologies.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills">
+          <div class="skill">C</div>
+          <div class="skill">C++</div>
+          <div class="skill">Java</div>
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <article class="project">
+            <h3>Personal Portfolio</h3>
+            <small>First Project · HTML · CSS · JavaScript</small>
+            <p>A responsive personal portfolio website presenting my profile, B.E. CSE education, technical skills, and contact details.</p>
+            <a href="https://github.com/kknithyasri8127-wq" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Let's work together</h3>
+            <p>Email me or connect with me on LinkedIn.</p>
+            <p><a href="mailto:kknithyasri8127@gmail.com">kknithyasri8127@gmail.com</a></p>
+            <p><a href="https://www.linkedin.com/in/nithyasri-k-330719388" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></p>
+            <p><a href="https://github.com/kknithyasri8127-wq" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+          </div>
+          <form action="mailto:kknithyasri8127@gmail.com" method="post" enctype="text/plain">
+            <label>Name<input type="text" name="name" required></label>
+            <label>Email<input type="email" name="email" required></label>
+            <label>Message<textarea name="message" required></textarea></label>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Nithyasri. All rights reserved.</div>
+  </footer>
+</body>
+</html>
